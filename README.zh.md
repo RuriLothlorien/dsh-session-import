@@ -63,7 +63,7 @@ dsh plugin install https://github.com/RuriLothlorien/dsh-session-import/releases
 
 也可以把同一个压缩包下载到本地后安装，离线交付按 `INSTALL.md` 操作。
 
-需要同时提供插件 Web 载体、会话持久化服务、工作区注册表，以及承载浏览器信任栅栏的 connection 服务的 DSH 版本。要求 DSH `>=0.2.0-rc.2 <0.3.0-0`。
+需要同时提供插件 Web 载体、会话持久化服务、工作区注册表，以及承载浏览器信任栅栏的 connection 服务的 DSH 版本。要求 DSH `>=0.2.0-rc.2 <0.3.1-0`，同时覆盖 0.2.x 与 0.3.0 各候选版。
 
 ## 配置
 
@@ -82,7 +82,7 @@ dsh plugin install https://github.com/RuriLothlorien/dsh-session-import/releases
 
 浏览器端与 Host 端通过 `/session-import` 下的接口通信。三个接口都是 `POST`，仅回环可达。
 
-每个请求都先经过 Host 自己的浏览器信任栅栏——也就是守卫 `/api` 的同一个 `ctx.connection.requestRejection`——因此只要 `Host` 头指向的不是本监听地址，即便附带的 `Origin` 与之相符也会被拒绝。这正是 `Origin` 单比无法防住的 DNS rebinding；空的 `Origin:` 以及不带任何 DSH 会话凭证的请求同样会被拒绝。
+每个请求都先经过 Host 自己的浏览器信任栅栏。在 DSH 0.3.x 上，路由以 `auth: 'required'` 注册，WebServer 会先执行守卫 `/api` 的同一套 `webserver/authorize` 校验，再交给本插件处理；处理器只放行本机所有者（owner）Peer。只要 `Host` 头指向的不是本监听地址，即便附带的 `Origin` 与之相符也会被拒绝——这正是 `Origin` 单比无法防住的 DNS rebinding；空的 `Origin:` 以及不带任何 DSH 会话凭证的请求同样会被拒绝。在 DSH 0.2.x 上，处理器改为直接询问 `ctx.connection.requestRejection`，规则一致。
 
 - `/ping` —— 各来源解析到的目录。
 - `/scan` —— 找到的会话，已按请求的范围过滤。

@@ -63,7 +63,7 @@ dsh plugin install https://github.com/RuriLothlorien/dsh-session-import/releases
 
 Or install from a local copy of that same archive, which is what `INSTALL.md` covers for an offline hand-off.
 
-The bundle needs a DSH that provides the plugin Web carrier, the session persistence service, the workspace registry, and the connection service that carries the browser-trust fence. Requires DSH `>=0.2.0-rc.2 <0.3.0-0`.
+The bundle needs a DSH that provides the plugin Web carrier, the session persistence service, the workspace registry, and the connection service that carries the browser-trust fence. Requires DSH `>=0.2.0-rc.2 <0.3.1-0` — both the 0.2.x line and the 0.3.0 release candidates.
 
 ## Configuration
 
@@ -82,7 +82,7 @@ Defaults ship in `cordis.patch.yml` and are declared in the bundle's `Config` sc
 
 The browser half talks to the Host half below `/session-import`. All three endpoints are `POST` and are reachable only over the loopback interface.
 
-Every request passes the Host's own browser-trust fence first — the same `ctx.connection.requestRejection` that guards `/api` — so a request whose `Host` names any domain other than this listener is refused even when a matching `Origin` accompanies it. That closes DNS rebinding, which `Origin`-only comparison cannot; it also refuses a bare `Origin:` and a request carrying no DSH session.
+Every request passes the Host's own browser-trust fence first. On DSH 0.3.x the route is registered with `auth: 'required'`, so the WebServer runs the same `webserver/authorize` check that guards `/api` before this plugin's handler sees the request, and the handler admits only the local owner Peer; a request whose `Host` names any domain other than this listener is refused even when a matching `Origin` accompanies it. That closes DNS rebinding, which `Origin`-only comparison cannot; it also refuses a bare `Origin:` and a request carrying no DSH session. On DSH 0.2.x the handler asks `ctx.connection.requestRejection` directly, which applies the same rules.
 
 - `/ping` — the directory each source resolves to.
 - `/scan` — the conversations found, with the requested scope applied.

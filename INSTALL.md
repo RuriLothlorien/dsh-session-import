@@ -24,11 +24,11 @@ Or unzip it somewhere permanent and point the profile at the directory instead â
 | --- | --- |
 | `webServer` | serves the panel's endpoints below `/session-import` |
 | `sessionPersistence` | writes and re-reads the imported session logs |
-| `connection` | the browser-trust fence every panel request passes first |
+| `connection` | the browser-trust fence every panel request passes first (directly on DSH 0.2.x, through the WebServer's `auth: 'required'` on 0.3.x) |
 
-DSH `>=0.2.0-rc.2 <0.3.0-0`, Node `^22.19.0 || >=24.0.0`.
+DSH `>=0.2.0-rc.2 <0.3.1-0`, Node `^22.19.0 || >=24.0.0`.
 
-`connection` is why the floor matters: a Host that predates it cannot mount this bundle, because the routes wait for that service rather than falling back to a weaker check of their own.
+`connection` is why the floor matters: a Host that predates it cannot mount this bundle, because the routes wait for that service rather than falling back to a weaker check of their own. On DSH 0.3.x, the routes additionally register with `auth: 'required'` and admit only the owner Peer, matching the other owner-only Host routes.
 
 ## Verifying the release asset
 
