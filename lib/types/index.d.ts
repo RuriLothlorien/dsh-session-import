@@ -96,8 +96,8 @@ export interface ScanEntry {
   variants?: number
 }
 
-/** Host services this bundle waits for before it activates. */
-export declare const inject: readonly ['webServer', 'sessionPersistence', 'connection']
+/** Host services this bundle waits for before it activates; `connection` is read only as the DSH 0.2.2-rc.5 fallback. */
+export declare const inject: readonly ['webServer', 'sessionPersistence']
 
 /**
  * The row schema the settings form reads and writes back.

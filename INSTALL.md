@@ -24,11 +24,11 @@ Or unzip it somewhere permanent and point the profile at the directory instead â
 | --- | --- |
 | `webServer` | serves the panel's endpoints below `/session-import` |
 | `sessionPersistence` | writes and re-reads the imported session logs |
-| `connection` | the browser-trust fence every panel request passes first (directly on DSH 0.2.x, through the WebServer's `auth: 'required'` on 0.3.x) |
+| `connection` | optional at activation; only the DSH 0.2.2-rc.5 fallback reads `ctx.connection.requestRejection` at request time |
 
-DSH `>=0.2.0-rc.2 <0.3.1-0`, Node `^22.19.0 || >=24.0.0`.
+DSH `0.2.2-rc.5 || >=0.3.0-rc.1 <0.4.0-0`, Node `^22.19.0 || >=24.0.0`.
 
-`connection` is why the floor matters: a Host that predates it cannot mount this bundle, because the routes wait for that service rather than falling back to a weaker check of their own. On DSH 0.3.x, the routes additionally register with `auth: 'required'` and admit only the owner Peer, matching the other owner-only Host routes.
+On DSH 0.2.2-rc.5, every panel request asks `ctx.connection.requestRejection` directly and fails closed if the legacy service or method is absent, so no request is ever served through a weaker private check. On DSH 0.3.0-rc.1 and later, `connection` is not required: the routes register with `auth: 'required'`, the WebServer runs its `webserver/authorize` fence before the handler, and the handler admits only the owner Peer, matching the other owner-only Host routes.
 
 ## Verifying the release asset
 
