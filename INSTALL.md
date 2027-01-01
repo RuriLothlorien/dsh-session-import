@@ -24,11 +24,10 @@ Or unzip it somewhere permanent and point the profile at the directory instead â
 | --- | --- |
 | `webServer` | serves the panel's endpoints below `/session-import` |
 | `sessionPersistence` | writes and re-reads the imported session logs |
-| `connection` | optional at activation; only the DSH 0.2.2-rc.5 fallback reads `ctx.connection.requestRejection` at request time |
 
-DSH `0.2.2-rc.5 || >=0.3.0-rc.1 <0.4.0-0`, Node `^22.19.0 || >=24.0.0`.
+DSH `>=0.3.0-rc.1 <=0.4.0-rc.2`, Node `^22.19.0 || >=24.0.0`.
 
-On DSH 0.2.2-rc.5, every panel request asks `ctx.connection.requestRejection` directly and fails closed if the legacy service or method is absent, so no request is ever served through a weaker private check. On DSH 0.3.0-rc.1 and later, `connection` is not required: the routes register with `auth: 'required'`, the WebServer runs its `webserver/authorize` fence before the handler, and the handler admits only the owner Peer, matching the other owner-only Host routes.
+Every supported DSH release enforces the browser-trust fence on its WebServer: the routes register with `auth: 'required'`, the WebServer runs its `webserver/authorize` fence before the handler, and the handler admits only the owner Peer, matching the other owner-only Host routes. `connection` is not a dependency, and DSH 0.2.2-rc.5 is no longer supported.
 
 ## Verifying the release asset
 
